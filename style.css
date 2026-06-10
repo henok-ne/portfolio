@@ -1,0 +1,107 @@
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+h1 {
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  color: black;
+}
+
+.tagline {
+  font-size: 18px;
+  font-weight: 400;
+  text-align: center;
+  color: blue;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: grey;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+a:hover {
+  color: blue;
+}
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: #f8f8f8;
+}
+
+.about-section {
+  padding: 20px;
+  margin: 10px;
+  border: 1px solid black;
+}
+
+.card-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.card-row section {
+  flex: 1;
+  padding: 24px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.skill-card {
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.site-footer {
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .site-header {
+    padding: 24px 16px;
+  }
+
+  .card-row {
+    flex-direction: column;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-row section {
+    flex: none;
+    width: 100%;
+  }
+
+}

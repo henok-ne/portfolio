@@ -4,38 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Noor Ashby — Illustrator, game and 3D artist</title>
-  <meta name="description" content="Lighting the lanterns. Game worlds, illustrated books and 3D dioramas by Noor Ashby of Lanternwick studio, Porto.">
+  <meta name="description" content="Lighting the lanterns. Walk a tiny 3D village where every house is a project — game worlds, illustrated books and 3D dioramas by Noor Ashby of Lanternwick studio, Porto.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="village">
+<body data-page="village" data-village>
 
   <header data-site-header></header>
 
   <main>
-    <!-- ============ HERO: the village ============ -->
-    <section class="hero" aria-label="The village — every house is a project">
-      <div class="hero__media">
-        <img src="assets/hero-village.jpg" alt="A miniature clay village on rolling hills at dusk, eight cottages with glowing windows linked by a winding path and lantern posts">
+    <!-- ============ THE 3D VILLAGE ============ -->
+    <section class="stage" id="stage" aria-label="The village — every house is a project">
+      <canvas id="village"></canvas>
 
-        <div class="hotspots" id="houses"><!-- 8 house hotspots injected by script.js --></div>
+      <!-- fallback if WebGL is unavailable -->
+      <img class="poster" src="assets/hero-village.jpg" alt="A miniature clay village on rolling hills at dusk">
+      <div id="houses"></div>
 
-        <div class="hero__card">
-          <span class="eyebrow">Illustrator · game and 3D artist</span>
-          <h1>Lighting the lanterns</h1>
-          <div class="hero__stat">
-            <span class="big"><span id="litCount">0</span></span>
-            <span class="small"><b>of <span id="houseTotal">8</span> houses lit.</b><br>
-              Tap a house to light its lantern — every house is a project or a corner of the studio.</span>
-          </div>
-          <div class="actions">
-            <a class="btn btn--solid" href="work.html">See the work <span class="arrow">→</span></a>
-            <a class="btn" href="about.html">About the studio</a>
-          </div>
-        </div>
+      <!-- signpost pills are projected here from 3D -->
+      <div id="labelMount"></div>
+
+      <div class="zoom" role="group" aria-label="Camera controls">
+        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+        <button type="button" id="zoomHome" aria-label="Back to the start">⌂</button>
       </div>
+
+      <div class="hud">
+        <span class="hud__ring" id="hudRing"><span id="litCount">0</span></span>
+        <span>
+          <span class="hud__t">Lighting the lanterns</span><br>
+          <span class="hud__s"><b><span id="litCount2">0</span> of <span id="houseTotal">8</span> houses lit</span></span>
+        </span>
+      </div>
+
+      <p class="hint">Drag to wander the village · shift-drag to orbit · scroll to zoom · click a house to light it</p>
     </section>
 
     <!-- ============ NUMBERS ============ -->
@@ -45,7 +50,7 @@
           <div>
             <span class="caps">Lanternfall</span>
             <p class="n">40</p>
-            <p class="d">props and six biomes, lit entirely by lanterns</p>
+            <p class="d">props, six biomes and a day-to-night pass for each</p>
           </div>
           <div>
             <span class="caps">The Hollow Atlas</span>
@@ -91,7 +96,7 @@
           <a class="project-card" href="work/the-hollow-atlas.html">
             <div class="project-card__media">
               <span class="project-card__num">02</span>
-              <img src="assets/hollow-island.jpg" alt="Clay diorama of a snow-capped mountain island with moss, trees and a waterfall">
+              <img src="assets/hollow-island.jpg" alt="Clay diorama of a snow-capped mountain island with moss and a waterfall">
             </div>
             <div class="project-card__body">
               <span class="project-card__cat">Illustrated book</span>
@@ -115,7 +120,7 @@
           <a class="project-card" href="work/small-hours.html">
             <div class="project-card__media">
               <span class="project-card__num">04</span>
-              <img src="assets/small-hours.jpg" alt="Clay diorama of a tiny room interior lit by a lamp in the hour before dawn">
+              <img src="assets/small-hours.jpg" alt="Clay diorama of a tiny room interior lit by a lamp before dawn">
             </div>
             <div class="project-card__body">
               <span class="project-card__cat">3D dioramas</span>
@@ -144,6 +149,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer data-site-footer></footer>
+
+  <script src="vendor/three.min.js"></script>
   <script src="script.js"></script>
+  <script src="village3d.js"></script>
 </body>
 </html>

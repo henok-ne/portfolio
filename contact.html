@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Noor Ashby</title>
+  <meta name="description" content="Write to Noor Ashby at Lanternwick studio, Porto. Game art, book illustration and 3D worlds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="noor">
+
+  <header data-site-header></header>
+
+  <main class="section wrap">
+    <div class="page-head">
+      <span class="eyebrow">Contact</span>
+      <h1>Let's light a window.</h1>
+      <p class="lede">Tell me about the world you're building — a game, a book, a brand, or something that doesn't have a name yet.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>I'm usually at the studio in Porto, sketching the next house. The fastest way to reach me is email.</p>
+        <a class="email" href="mailto:hello@lanternwick.studio">hello@lanternwick.studio</a>
+        <div class="links">
+          <a href="mailto:hello@lanternwick.studio">→ Start an email</a>
+          <a href="work.html">→ See the work</a>
+          <a href="about.html">→ About the studio</a>
+        </div>
+      </div>
+
+      <form class="form" action="mailto:hello@lanternwick.studio" method="POST" enctype="text/plain" onsubmit="return true;">
+        <div class="row">
+          <div>
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Who's writing?" required>
+          </div>
+          <div>
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" placeholder="you@studio.com" required>
+          </div>
+        </div>
+        <div>
+          <label for="topic">What is it?</label>
+          <select id="topic" name="topic">
+            <option>Game art &amp; art direction</option>
+            <option>Book &amp; cover illustration</option>
+            <option>Characters &amp; creatures</option>
+            <option>3D dioramas &amp; worlds</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="A sentence or two about the world you're building." required></textarea>
+        </div>
+        <button class="btn btn--solid" type="submit">Send message <span class="arrow">→</span></button>
+        <p class="note">This form opens your email client pointed at hello@lanternwick.studio.</p>
+      </form>
+    </div>
+  </main>
+
+  <footer data-site-footer></footer>
+  <script src="script.js"></script>
+</body>
+</html>
